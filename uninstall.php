@@ -2,7 +2,7 @@
 /**
  * Removes the plugin's settings and bookkeeping. The alt texts themselves stay: they are site content.
  *
- * @package Image_Alt_Text_Autofill
+ * @package Ttrp_Image_Alt_Text_Autofill
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;

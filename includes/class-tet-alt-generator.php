@@ -2,7 +2,7 @@
 /**
  * Generates and saves alt texts for attachments.
  *
- * @package Image_Alt_Text_Autofill
+ * @package Ttrp_Image_Alt_Text_Autofill
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -75,7 +75,7 @@ class Tet_Alt_Generator {
 	 */
 	public static function generate( int $id, string $source = '' ) {
 		if ( ! wp_attachment_is_image( $id ) ) {
-			return new WP_Error( 'tet_alt_not_image', __( 'This attachment is not an image.', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_not_image', __( 'This attachment is not an image.', 'ttrp-image-alt-text-autofill' ) );
 		}
 		$source = '' !== $source ? $source : (string) Tet_Alt_Settings::get( 'source' );
 		$note   = '';
@@ -83,7 +83,7 @@ class Tet_Alt_Generator {
 		// A role that may not use AI gets the template, whatever "If AI fails" says: AI didn't fail, it wasn't tried.
 		if ( 'ai' === $source && ! Tet_Alt_AI::user_can() ) {
 			$source = 'template';
-			$note   = __( 'Your user role is not allowed to use AI on this site, so the template was used.', 'image-alt-text-autofill' );
+			$note   = __( 'Your user role is not allowed to use AI on this site, so the template was used.', 'ttrp-image-alt-text-autofill' );
 		}
 
 		if ( 'ai' === $source ) {
@@ -99,7 +99,7 @@ class Tet_Alt_Generator {
 
 		$alt = self::from_template( $id );
 		if ( '' === $alt ) {
-			return new WP_Error( 'tet_alt_empty', '' !== $note ? $note : __( 'Nothing to build an alt text from (the file name says nothing and the image is not attached to a post).', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_empty', '' !== $note ? $note : __( 'Nothing to build an alt text from (the file name says nothing and the image is not attached to a post).', 'ttrp-image-alt-text-autofill' ) );
 		}
 		return array( 'alt' => $alt, 'source' => 'template', 'note' => $note );
 	}

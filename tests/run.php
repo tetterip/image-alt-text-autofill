@@ -3,7 +3,7 @@
  * Zero-dependency test runner: php tests/run.php (from the plugin root).
  * Loads only the pure classes, no WordPress needed.
  *
- * @package Image_Alt_Text_Autofill
+ * @package Ttrp_Image_Alt_Text_Autofill
  */
 
 define( 'ABSPATH', __DIR__ . '/' );

@@ -2,7 +2,7 @@
 /**
  * Admin page: Media → Alt Text (Bulk / Settings), bulk AJAX, privacy text.
  *
- * @package Image_Alt_Text_Autofill
+ * @package Ttrp_Image_Alt_Text_Autofill
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,9 +13,9 @@ defined( 'ABSPATH' ) || exit;
 class Tet_Alt_Admin {
 
 	/** Plugin title: a name, stays English in every language, never wrapped in __(). */
-	const PLUGIN_TITLE = 'Image Alt Text Autofill';
+	const PLUGIN_TITLE = 'ttrp Image Alt Text Autofill';
 
-	const PAGE  = 'image-alt-text-autofill';
+	const PAGE  = 'ttrp-image-alt-text-autofill';
 	const NONCE = 'tet_alt_bulk';
 
 	/** Images per bulk request: AI requests take seconds each, templates are instant. */
@@ -42,14 +42,14 @@ class Tet_Alt_Admin {
 	}
 
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::url( array( 'tab' => 'settings' ) ) ) . '">' . esc_html__( 'Settings', 'image-alt-text-autofill' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url( array( 'tab' => 'settings' ) ) ) . '">' . esc_html__( 'Settings', 'ttrp-image-alt-text-autofill' ) . '</a>' );
 		return $links;
 	}
 
 	/* ── Menu: Media → Alt Text ─────────────────────────────── */
 
 	public static function add_submenu(): void {
-		self::$hook = (string) add_submenu_page( 'upload.php', self::PLUGIN_TITLE, __( 'Alt Text', 'image-alt-text-autofill' ), 'manage_options', self::PAGE, array( __CLASS__, 'render_page' ) );
+		self::$hook = (string) add_submenu_page( 'upload.php', self::PLUGIN_TITLE, __( 'Alt Text', 'ttrp-image-alt-text-autofill' ), 'manage_options', self::PAGE, array( __CLASS__, 'render_page' ) );
 	}
 
 	public static function enqueue( $hook ): void {
@@ -66,20 +66,20 @@ class Tet_Alt_Admin {
 				'nonce'   => wp_create_nonce( self::NONCE ),
 				'i18n'    => array(
 					/* translators: 1: images done, 2: images in total. */
-					'progress'  => __( '%1$d of %2$d images', 'image-alt-text-autofill' ),
-					'none'      => __( 'No images match. Nothing to do.', 'image-alt-text-autofill' ),
-					'finished'  => __( 'Finished.', 'image-alt-text-autofill' ),
-					'stopped'   => __( 'Stopped.', 'image-alt-text-autofill' ),
-					'failed'    => __( 'The request failed. Check your connection and try again.', 'image-alt-text-autofill' ),
-					'saved'     => __( 'Saved', 'image-alt-text-autofill' ),
-					'preview'   => __( 'Preview', 'image-alt-text-autofill' ),
-					'skipped'   => __( 'Kept', 'image-alt-text-autofill' ),
-					'error'     => __( 'Error', 'image-alt-text-autofill' ),
-					'sourceAi'  => __( 'AI', 'image-alt-text-autofill' ),
-					'sourceTemplate' => __( 'Template', 'image-alt-text-autofill' ),
+					'progress'  => __( '%1$d of %2$d images', 'ttrp-image-alt-text-autofill' ),
+					'none'      => __( 'No images match. Nothing to do.', 'ttrp-image-alt-text-autofill' ),
+					'finished'  => __( 'Finished.', 'ttrp-image-alt-text-autofill' ),
+					'stopped'   => __( 'Stopped.', 'ttrp-image-alt-text-autofill' ),
+					'failed'    => __( 'The request failed. Check your connection and try again.', 'ttrp-image-alt-text-autofill' ),
+					'saved'     => __( 'Saved', 'ttrp-image-alt-text-autofill' ),
+					'preview'   => __( 'Preview', 'ttrp-image-alt-text-autofill' ),
+					'skipped'   => __( 'Kept', 'ttrp-image-alt-text-autofill' ),
+					'error'     => __( 'Error', 'ttrp-image-alt-text-autofill' ),
+					'sourceAi'  => __( 'AI', 'ttrp-image-alt-text-autofill' ),
+					'sourceTemplate' => __( 'Template', 'ttrp-image-alt-text-autofill' ),
 					/* translators: %d: number of images. */
-					'confirmAi' => __( 'Images to send to your AI provider: %d (one paid request each). Continue?', 'image-alt-text-autofill' ),
-					'confirmAll' => __( 'This replaces every alt text, including ones written by people. Continue?', 'image-alt-text-autofill' ),
+					'confirmAi' => __( 'Images to send to your AI provider: %d (one paid request each). Continue?', 'ttrp-image-alt-text-autofill' ),
+					'confirmAll' => __( 'This replaces every alt text, including ones written by people. Continue?', 'ttrp-image-alt-text-autofill' ),
 				),
 			)
 		);
@@ -93,8 +93,8 @@ class Tet_Alt_Admin {
 		}
 		$tab  = isset( $_GET['tab'] ) && 'settings' === $_GET['tab'] ? 'settings' : 'bulk'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- tab switch.
 		$tabs = array(
-			'bulk'     => __( 'Bulk generate', 'image-alt-text-autofill' ),
-			'settings' => __( 'Settings', 'image-alt-text-autofill' ),
+			'bulk'     => __( 'Bulk generate', 'ttrp-image-alt-text-autofill' ),
+			'settings' => __( 'Settings', 'ttrp-image-alt-text-autofill' ),
 		);
 		?>
 		<div class="wrap tet-alt-wrap">
@@ -124,10 +124,10 @@ class Tet_Alt_Admin {
 		$ids = isset( $_GET['ids'] ) ? array_filter( array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_GET['ids'] ) ) ) ) ) : array();
 		?>
 		<div class="tet-alt-stats">
-			<div class="tet-alt-stat"><strong><?php echo esc_html( number_format_i18n( $counts['total'] ) ); ?></strong><span><?php esc_html_e( 'Images', 'image-alt-text-autofill' ); ?></span></div>
-			<div class="tet-alt-stat tet-alt-stat--warn"><strong><?php echo esc_html( number_format_i18n( $counts['missing'] ) ); ?></strong><span><?php esc_html_e( 'Without alt text', 'image-alt-text-autofill' ); ?></span></div>
-			<div class="tet-alt-stat"><strong><?php echo esc_html( number_format_i18n( $counts['template'] ) ); ?></strong><span><?php esc_html_e( 'Automatic (template)', 'image-alt-text-autofill' ); ?></span></div>
-			<div class="tet-alt-stat"><strong><?php echo esc_html( number_format_i18n( $counts['ai'] ) ); ?></strong><span><?php esc_html_e( 'Written by AI', 'image-alt-text-autofill' ); ?></span></div>
+			<div class="tet-alt-stat"><strong><?php echo esc_html( number_format_i18n( $counts['total'] ) ); ?></strong><span><?php esc_html_e( 'Images', 'ttrp-image-alt-text-autofill' ); ?></span></div>
+			<div class="tet-alt-stat tet-alt-stat--warn"><strong><?php echo esc_html( number_format_i18n( $counts['missing'] ) ); ?></strong><span><?php esc_html_e( 'Without alt text', 'ttrp-image-alt-text-autofill' ); ?></span></div>
+			<div class="tet-alt-stat"><strong><?php echo esc_html( number_format_i18n( $counts['template'] ) ); ?></strong><span><?php esc_html_e( 'Automatic (template)', 'ttrp-image-alt-text-autofill' ); ?></span></div>
+			<div class="tet-alt-stat"><strong><?php echo esc_html( number_format_i18n( $counts['ai'] ) ); ?></strong><span><?php esc_html_e( 'Written by AI', 'ttrp-image-alt-text-autofill' ); ?></span></div>
 		</div>
 
 		<form id="tet-alt-bulk-form" class="tet-alt-card">
@@ -136,56 +136,56 @@ class Tet_Alt_Admin {
 				<p><strong>
 					<?php
 					/* translators: %s: number of images. */
-					echo esc_html( sprintf( _n( '%s image selected in the Media Library.', '%s images selected in the Media Library.', count( $ids ), 'image-alt-text-autofill' ), number_format_i18n( count( $ids ) ) ) );
+					echo esc_html( sprintf( _n( '%s image selected in the Media Library.', '%s images selected in the Media Library.', count( $ids ), 'ttrp-image-alt-text-autofill' ), number_format_i18n( count( $ids ) ) ) );
 					?>
-				</strong> <a href="<?php echo esc_url( self::url() ); ?>"><?php esc_html_e( 'Use all images instead', 'image-alt-text-autofill' ); ?></a></p>
+				</strong> <a href="<?php echo esc_url( self::url() ); ?>"><?php esc_html_e( 'Use all images instead', 'ttrp-image-alt-text-autofill' ); ?></a></p>
 			<?php endif; ?>
 
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Write with', 'image-alt-text-autofill' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Write with', 'ttrp-image-alt-text-autofill' ); ?></th>
 					<td>
-						<label><input type="radio" name="source" value="template" <?php checked( ! $ai || 'template' === Tet_Alt_Settings::get( 'source' ) ); ?> /> <?php esc_html_e( 'Template', 'image-alt-text-autofill' ); ?></label>
-						<label class="tet-alt-inline"><input type="radio" name="source" value="ai" <?php checked( $ai && 'ai' === Tet_Alt_Settings::get( 'source' ) ); ?> <?php disabled( ! $ai ); ?> /> <?php esc_html_e( 'AI', 'image-alt-text-autofill' ); ?></label>
+						<label><input type="radio" name="source" value="template" <?php checked( ! $ai || 'template' === Tet_Alt_Settings::get( 'source' ) ); ?> /> <?php esc_html_e( 'Template', 'ttrp-image-alt-text-autofill' ); ?></label>
+						<label class="tet-alt-inline"><input type="radio" name="source" value="ai" <?php checked( $ai && 'ai' === Tet_Alt_Settings::get( 'source' ) ); ?> <?php disabled( ! $ai ); ?> /> <?php esc_html_e( 'AI', 'ttrp-image-alt-text-autofill' ); ?></label>
 						<div class="notice notice-warning inline tet-alt-cost" data-tet-alt-show="source=ai" <?php echo ( $ai && 'ai' === Tet_Alt_Settings::get( 'source' ) ) ? '' : 'hidden'; ?>>
-							<p><strong><?php esc_html_e( 'AI can cost money.', 'image-alt-text-autofill' ); ?></strong> <?php echo esc_html( Tet_Alt_Settings::cost_text() ); ?></p>
+							<p><strong><?php esc_html_e( 'AI can cost money.', 'ttrp-image-alt-text-autofill' ); ?></strong> <?php echo esc_html( Tet_Alt_Settings::cost_text() ); ?></p>
 						</div>
 						<?php if ( ! $ai ) : ?>
-							<p class="description"><a href="<?php echo esc_url( self::url( array( 'tab' => 'settings' ) ) ); ?>"><?php esc_html_e( 'Why is AI not available?', 'image-alt-text-autofill' ); ?></a></p>
+							<p class="description"><a href="<?php echo esc_url( self::url( array( 'tab' => 'settings' ) ) ); ?>"><?php esc_html_e( 'Why is AI not available?', 'ttrp-image-alt-text-autofill' ); ?></a></p>
 						<?php endif; ?>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Which images', 'image-alt-text-autofill' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Which images', 'ttrp-image-alt-text-autofill' ); ?></th>
 					<td>
 						<fieldset>
-							<label><input type="radio" name="scope" value="missing" checked /> <?php esc_html_e( 'Only those without alt text', 'image-alt-text-autofill' ); ?></label><br />
-							<label><input type="radio" name="scope" value="auto" /> <?php esc_html_e( 'Also replace automatic (template) alt texts, e.g. with AI ones', 'image-alt-text-autofill' ); ?></label><br />
-							<label><input type="radio" name="scope" value="all" /> <?php esc_html_e( 'All images, including alt texts written by people', 'image-alt-text-autofill' ); ?></label>
+							<label><input type="radio" name="scope" value="missing" checked /> <?php esc_html_e( 'Only those without alt text', 'ttrp-image-alt-text-autofill' ); ?></label><br />
+							<label><input type="radio" name="scope" value="auto" /> <?php esc_html_e( 'Also replace automatic (template) alt texts, e.g. with AI ones', 'ttrp-image-alt-text-autofill' ); ?></label><br />
+							<label><input type="radio" name="scope" value="all" /> <?php esc_html_e( 'All images, including alt texts written by people', 'ttrp-image-alt-text-autofill' ); ?></label>
 						</fieldset>
-						<p class="description"><?php esc_html_e( 'A replaced alt text is kept in the image\'s data, so it is never lost.', 'image-alt-text-autofill' ); ?></p>
+						<p class="description"><?php esc_html_e( 'A replaced alt text is kept in the image\'s data, so it is never lost.', 'ttrp-image-alt-text-autofill' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Preview', 'image-alt-text-autofill' ); ?></th>
-					<td><label><input type="checkbox" name="dry_run" value="1" /> <?php esc_html_e( 'Only show what would be written, save nothing', 'image-alt-text-autofill' ); ?></label></td>
+					<th scope="row"><?php esc_html_e( 'Preview', 'ttrp-image-alt-text-autofill' ); ?></th>
+					<td><label><input type="checkbox" name="dry_run" value="1" /> <?php esc_html_e( 'Only show what would be written, save nothing', 'ttrp-image-alt-text-autofill' ); ?></label></td>
 				</tr>
 			</table>
 			<p>
-				<button type="submit" class="button button-primary" id="tet-alt-start"><?php esc_html_e( 'Start', 'image-alt-text-autofill' ); ?></button>
-				<button type="button" class="button" id="tet-alt-stop" hidden><?php esc_html_e( 'Stop', 'image-alt-text-autofill' ); ?></button>
+				<button type="submit" class="button button-primary" id="tet-alt-start"><?php esc_html_e( 'Start', 'ttrp-image-alt-text-autofill' ); ?></button>
+				<button type="button" class="button" id="tet-alt-stop" hidden><?php esc_html_e( 'Stop', 'ttrp-image-alt-text-autofill' ); ?></button>
 				<span id="tet-alt-progress-text" aria-live="polite"></span>
 			</p>
 			<progress id="tet-alt-progress" max="100" value="0" hidden></progress>
-			<p class="description"><?php esc_html_e( 'Keep this page open while it runs. With AI, every image is one request to your provider.', 'image-alt-text-autofill' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Keep this page open while it runs. With AI, every image is one request to your provider.', 'ttrp-image-alt-text-autofill' ); ?></p>
 		</form>
 
 		<table class="widefat striped tet-alt-results" id="tet-alt-results" hidden>
 			<thead><tr>
 				<th class="tet-alt-col-thumb"></th>
-				<th><?php esc_html_e( 'Image', 'image-alt-text-autofill' ); ?></th>
-				<th><?php esc_html_e( 'Alt text', 'image-alt-text-autofill' ); ?></th>
-				<th><?php esc_html_e( 'Result', 'image-alt-text-autofill' ); ?></th>
+				<th><?php esc_html_e( 'Image', 'ttrp-image-alt-text-autofill' ); ?></th>
+				<th><?php esc_html_e( 'Alt text', 'ttrp-image-alt-text-autofill' ); ?></th>
+				<th><?php esc_html_e( 'Result', 'ttrp-image-alt-text-autofill' ); ?></th>
 			</tr></thead>
 			<tbody></tbody>
 		</table>
@@ -283,7 +283,7 @@ class Tet_Alt_Admin {
 	private static function check(): void {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'image-alt-text-autofill' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'ttrp-image-alt-text-autofill' ) ), 403 );
 		}
 	}
 
@@ -353,9 +353,9 @@ class Tet_Alt_Admin {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
-		$text  = '<p>' . esc_html__( 'Image Alt Text Autofill writes descriptions (alt text) for the images in the media library, for visitors who use screen readers and for search engines.', 'image-alt-text-autofill' ) . '</p>';
-		$text .= '<p>' . esc_html__( 'Without AI, it works only with data already on this site (file names and titles) and sends nothing anywhere.', 'image-alt-text-autofill' ) . '</p>';
-		$text .= '<p>' . esc_html__( 'If AI descriptions are turned on, each image that gets a description is sent, with the site name and the title of the page or product it belongs to, to the AI provider the site owner set up in WordPress (Settings → Connectors). If an image shows people, that may be personal data; the provider\'s own privacy policy applies to what it receives. Visitors\' data is never sent.', 'image-alt-text-autofill' ) . '</p>';
+		$text  = '<p>' . esc_html__( 'ttrp Image Alt Text Autofill writes descriptions (alt text) for the images in the media library, for visitors who use screen readers and for search engines.', 'ttrp-image-alt-text-autofill' ) . '</p>';
+		$text .= '<p>' . esc_html__( 'Without AI, it works only with data already on this site (file names and titles) and sends nothing anywhere.', 'ttrp-image-alt-text-autofill' ) . '</p>';
+		$text .= '<p>' . esc_html__( 'If AI descriptions are turned on, each image that gets a description is sent, with the site name and the title of the page or product it belongs to, to the AI provider the site owner set up in WordPress (Settings → Connectors). If an image shows people, that may be personal data; the provider\'s own privacy policy applies to what it receives. Visitors\' data is never sent.', 'ttrp-image-alt-text-autofill' ) . '</p>';
 		wp_add_privacy_policy_content( self::PLUGIN_TITLE, wp_kses_post( $text ) );
 	}
 }

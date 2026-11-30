@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Image Alt Text Autofill
+ * Plugin Name:       ttrp Image Alt Text Autofill
  * Plugin URI:        https://github.com/tetterip/image-alt-text-autofill
  * Description:       Fills in missing image alt text from file names and titles, or with AI through the provider set up in WordPress.
  * Version:           1.0.0
@@ -8,11 +8,11 @@
  * Author URI:        https://ttrp.gr
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       image-alt-text-autofill
+ * Text Domain:       ttrp-image-alt-text-autofill
  * Requires at least: 6.2
  * Requires PHP:      7.4
  *
- * @package Image_Alt_Text_Autofill
+ * @package Ttrp_Image_Alt_Text_Autofill
  */
 
 defined( 'ABSPATH' ) || exit;

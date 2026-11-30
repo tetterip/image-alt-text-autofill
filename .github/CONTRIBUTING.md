@@ -1,4 +1,4 @@
-# Contributing to Image Alt Text Autofill
+# Contributing to ttrp Image Alt Text Autofill
 
 Thanks for helping. Bug reports, ideas, translations and pull requests are all welcome.
 
@@ -21,7 +21,7 @@ to run it.
 - Follow the [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/).
 - Escape all output (`esc_html`, `esc_attr`, `esc_url`, `wp_kses`), sanitise all input, and check a nonce and a
   capability on every form and AJAX action.
-- Wrap every user-facing string in `__()` / `esc_html__()` with the text domain `image-alt-text-autofill`. Never build a translatable
+- Wrap every user-facing string in `__()` / `esc_html__()` with the text domain `ttrp-image-alt-text-autofill`. Never build a translatable
   string by concatenation; use `sprintf()` with a `/* translators: */` comment.
 
 ## Translations

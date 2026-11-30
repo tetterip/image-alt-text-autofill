@@ -2,7 +2,7 @@
 /**
  * Tests for Tet_Alt_Logic.
  *
- * @package Image_Alt_Text_Autofill
+ * @package Ttrp_Image_Alt_Text_Autofill
  */
 
 $l = 'Tet_Alt_Logic';

@@ -2,7 +2,7 @@
 /**
  * Pure logic, no WordPress calls (unit tested in tests/test-logic.php).
  *
- * @package Image_Alt_Text_Autofill
+ * @package Ttrp_Image_Alt_Text_Autofill
  */
 
 defined( 'ABSPATH' ) || exit;

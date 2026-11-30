@@ -5,7 +5,7 @@
  * The site owner picks the provider and enters its key in Settings → Connectors;
  * this plugin never sees or stores a key.
  *
- * @package Image_Alt_Text_Autofill
+ * @package Ttrp_Image_Alt_Text_Autofill
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -87,10 +87,10 @@ class Tet_Alt_AI {
 	 */
 	public static function describe( int $id ) {
 		if ( ! self::available() ) {
-			return new WP_Error( 'tet_alt_ai_unavailable', __( 'No AI provider that can read images is set up.', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_ai_unavailable', __( 'No AI provider that can read images is set up.', 'ttrp-image-alt-text-autofill' ) );
 		}
 		if ( ! self::user_can() ) {
-			return new WP_Error( 'tet_alt_ai_not_allowed', __( 'Your user role is not allowed to use AI on this site.', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_ai_not_allowed', __( 'Your user role is not allowed to use AI on this site.', 'ttrp-image-alt-text-autofill' ) );
 		}
 		$image = self::image_data( $id );
 		if ( is_wp_error( $image ) ) {
@@ -125,7 +125,7 @@ class Tet_Alt_AI {
 		}
 		$alt = Tet_Alt_Logic::sanitize_alt( (string) $text, $max );
 		if ( '' === $alt ) {
-			return new WP_Error( 'tet_alt_ai_empty', __( 'The AI returned no description.', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_ai_empty', __( 'The AI returned no description.', 'ttrp-image-alt-text-autofill' ) );
 		}
 		return $alt;
 	}
@@ -211,24 +211,24 @@ class Tet_Alt_AI {
 	public static function image_data( int $id ) {
 		$file = self::pick_file( $id );
 		if ( ! $file ) {
-			return new WP_Error( 'tet_alt_no_file', __( 'The image file was not found.', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_no_file', __( 'The image file was not found.', 'ttrp-image-alt-text-autofill' ) );
 		}
 		$type = wp_check_filetype( $file );
 		$mime = (string) ( $type['type'] ?? '' );
 		if ( ! in_array( $mime, self::MIME_TYPES, true ) ) {
-			return new WP_Error( 'tet_alt_unsupported', __( 'This image type cannot be sent to the AI (only JPEG, PNG, GIF and WebP).', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_unsupported', __( 'This image type cannot be sent to the AI (only JPEG, PNG, GIF and WebP).', 'ttrp-image-alt-text-autofill' ) );
 		}
 		// The file's content must be an image too, not only its extension: nothing else is ever sent.
 		if ( ! in_array( (string) wp_get_image_mime( $file ), self::MIME_TYPES, true ) ) {
-			return new WP_Error( 'tet_alt_unsupported', __( 'This image type cannot be sent to the AI (only JPEG, PNG, GIF and WebP).', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_unsupported', __( 'This image type cannot be sent to the AI (only JPEG, PNG, GIF and WebP).', 'ttrp-image-alt-text-autofill' ) );
 		}
 		$size = (int) filesize( $file );
 		if ( $size <= 0 || $size > self::MAX_BYTES ) {
-			return new WP_Error( 'tet_alt_too_big', __( 'The image is too large to send to the AI.', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_too_big', __( 'The image is too large to send to the AI.', 'ttrp-image-alt-text-autofill' ) );
 		}
 		$bytes = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
 		if ( false === $bytes ) {
-			return new WP_Error( 'tet_alt_no_file', __( 'The image file was not found.', 'image-alt-text-autofill' ) );
+			return new WP_Error( 'tet_alt_no_file', __( 'The image file was not found.', 'ttrp-image-alt-text-autofill' ) );
 		}
 		return array(
 			'data_uri' => 'data:' . $mime . ';base64,' . base64_encode( $bytes ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- image upload to the AI provider.

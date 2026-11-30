@@ -1,4 +1,4 @@
-/* Image Alt Text Autofill: "Generate" buttons in the Media Library list, the media modal and the attachment edit screen. */
+/* ttrp Image Alt Text Autofill: "Generate" buttons in the Media Library list, the media modal and the attachment edit screen. */
 ( function () {
 	'use strict';
 	var cfg = window.tetAltMedia;
