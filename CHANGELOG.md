@@ -12,4 +12,4 @@ All notable changes to this project are documented here. The format follows [Kee
 - Bulk page with preview, scopes (missing / automatic / all) and progress; replaced alt texts are kept.
 - Media Library column, Generate buttons, bulk action and a button in the media modal.
 - WP-CLI commands `wp alt-autofill generate` and `wp alt-autofill stats`.
-- Suggested privacy policy text; Greek translation.
+- Suggested privacy policy text.

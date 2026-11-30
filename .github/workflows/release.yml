@@ -39,7 +39,7 @@ jobs:
         run: |
           mkdir -p image-alt-text-autofill
           cp image-alt-text-autofill.php uninstall.php LICENSE readme.txt image-alt-text-autofill/
-          cp -r includes assets languages image-alt-text-autofill/
+          cp -r includes assets image-alt-text-autofill/
           zip -r "image-alt-text-autofill-${{ steps.version.outputs.VERSION }}.zip" image-alt-text-autofill/
 
       - name: Create GitHub Release

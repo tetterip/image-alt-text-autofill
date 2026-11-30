@@ -7,3 +7,4 @@
 .distignore
 CLAUDE.md
 CONTRIBUTING.md
+/languages
