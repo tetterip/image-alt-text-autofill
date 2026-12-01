@@ -1,10 +1,10 @@
-# Greek translation for ttrp Image Alt Text Autofill.
+# Greek translation for TTRP Image Alt Text Autofill.
 # Copyright (C) ttrp.gr
 # This file is distributed under the GPL-2.0+ license.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: ttrp Image Alt Text Autofill\n"
+"Project-Id-Version: TTRP Image Alt Text Autofill\n"
 "Report-Msgid-Bugs-To: https://ttrp.gr\n"
 "POT-Creation-Date: 2026-09-25 12:00+0300\n"
 "PO-Revision-Date: 2026-09-25 12:00+0300\n"
@@ -172,8 +172,8 @@ msgid "You are not allowed to do this."
 msgstr "Δεν έχετε δικαίωμα για αυτή την ενέργεια."
 
 #: includes/class-tet-alt-admin.php:356
-msgid "ttrp Image Alt Text Autofill writes descriptions (alt text) for the images in the media library, for visitors who use screen readers and for search engines."
-msgstr "Το ttrp Image Alt Text Autofill γράφει περιγραφές (εναλλακτικό κείμενο, alt) για τις εικόνες της βιβλιοθήκης πολυμέσων, για επισκέπτες που χρησιμοποιούν αναγνώστη οθόνης και για τις μηχανές αναζήτησης."
+msgid "TTRP Image Alt Text Autofill writes descriptions (alt text) for the images in the media library, for visitors who use screen readers and for search engines."
+msgstr "Το TTRP Image Alt Text Autofill γράφει περιγραφές (εναλλακτικό κείμενο, alt) για τις εικόνες της βιβλιοθήκης πολυμέσων, για επισκέπτες που χρησιμοποιούν αναγνώστη οθόνης και για τις μηχανές αναζήτησης."
 
 #: includes/class-tet-alt-admin.php:357
 msgid "Without AI, it works only with data already on this site (file names and titles) and sends nothing anywhere."

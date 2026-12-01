@@ -1,4 +1,4 @@
-# ttrp Image Alt Text Autofill — Claude Code Context
+# TTRP Image Alt Text Autofill — Claude Code Context
 
 ## Idea
 
@@ -54,7 +54,7 @@ readme.txt                        WordPress.org readme (Stable tag, External ser
 - PHP 7.4+, WordPress Coding Standards, escape/sanitise, nonce + capability on every AJAX action
   (generate: `edit_post`; bulk/settings: `manage_options`).
 - Prefix `tet_alt_` / `Tet_Alt_` / `TET_ALT_`; text domain `ttrp-image-alt-text-autofill`.
-- `Tet_Alt_Admin::PLUGIN_TITLE` ("ttrp Image Alt Text Autofill") is never translated (a name).
+- `Tet_Alt_Admin::PLUGIN_TITLE` ("TTRP Image Alt Text Autofill") is never translated (a name).
 - Translations come only from translate.wordpress.org (the Plugins Team asked us not to ship .po/.mo, 2026-11-30).
   `languages/` stays in the repo (POT + Greek from `tools/i18n/el.mjs`, to import there) but is not in the zip
   (`.distignore`, release workflow). No `Domain Path` header, no `load_plugin_textdomain()`.

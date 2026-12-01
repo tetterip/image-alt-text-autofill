@@ -1,4 +1,4 @@
-/* ttrp Image Alt Text Autofill: bulk page. Lists the images, then sends them in small batches. */
+/* TTRP Image Alt Text Autofill: bulk page. Lists the images, then sends them in small batches. */
 ( function () {
 	'use strict';
 	var cfg = window.tetAltBulk;

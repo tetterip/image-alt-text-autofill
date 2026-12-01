@@ -1,10 +1,10 @@
-# Translation template for ttrp Image Alt Text Autofill.
+# Translation template for TTRP Image Alt Text Autofill.
 # Copyright (C) ttrp.gr
 # This file is distributed under the GPL-2.0+ license.
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: ttrp Image Alt Text Autofill\n"
+"Project-Id-Version: TTRP Image Alt Text Autofill\n"
 "Report-Msgid-Bugs-To: https://ttrp.gr\n"
 "POT-Creation-Date: 2026-09-25 12:00+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -170,7 +170,7 @@ msgid "You are not allowed to do this."
 msgstr ""
 
 #: includes/class-tet-alt-admin.php:356
-msgid "ttrp Image Alt Text Autofill writes descriptions (alt text) for the images in the media library, for visitors who use screen readers and for search engines."
+msgid "TTRP Image Alt Text Autofill writes descriptions (alt text) for the images in the media library, for visitors who use screen readers and for search engines."
 msgstr ""
 
 #: includes/class-tet-alt-admin.php:357

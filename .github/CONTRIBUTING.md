@@ -1,4 +1,4 @@
-# Contributing to ttrp Image Alt Text Autofill
+# Contributing to TTRP Image Alt Text Autofill
 
 Thanks for helping. Bug reports, ideas, translations and pull requests are all welcome.
 

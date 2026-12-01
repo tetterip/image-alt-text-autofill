@@ -2,7 +2,7 @@
   <img src=".github/icon.svg" width="112" height="112" alt="">
 </p>
 
-<h1 align="center">ttrp Image Alt Text Autofill</h1>
+<h1 align="center">TTRP Image Alt Text Autofill</h1>
 
 <p align="center"><strong>Writes missing image alt text for you: from file names and titles, or with AI through the provider you set up in WordPress.</strong></p>
 
@@ -28,7 +28,7 @@
 ## What it does
 
 Alt text describes an image for people who use screen readers, and helps search engines understand it. Most media
-libraries are full of images without it. ttrp Image Alt Text Autofill fills the gaps, on any WordPress site (WooCommerce optional).
+libraries are full of images without it. TTRP Image Alt Text Autofill fills the gaps, on any WordPress site (WooCommerce optional).
 
 - **AI descriptions (WordPress 7.0+).** Uses the AI Client built into WordPress: you pick a provider (Anthropic,
   Google, OpenAI…) and enter its key once in **Settings → Connectors**. The plugin never sees or stores a key. Alt texts

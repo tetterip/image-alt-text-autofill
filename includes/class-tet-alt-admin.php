@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 class Tet_Alt_Admin {
 
 	/** Plugin title: a name, stays English in every language, never wrapped in __(). */
-	const PLUGIN_TITLE = 'ttrp Image Alt Text Autofill';
+	const PLUGIN_TITLE = 'TTRP Image Alt Text Autofill';
 
 	const PAGE  = 'ttrp-image-alt-text-autofill';
 	const NONCE = 'tet_alt_bulk';
@@ -353,7 +353,7 @@ class Tet_Alt_Admin {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
-		$text  = '<p>' . esc_html__( 'ttrp Image Alt Text Autofill writes descriptions (alt text) for the images in the media library, for visitors who use screen readers and for search engines.', 'ttrp-image-alt-text-autofill' ) . '</p>';
+		$text  = '<p>' . esc_html__( 'TTRP Image Alt Text Autofill writes descriptions (alt text) for the images in the media library, for visitors who use screen readers and for search engines.', 'ttrp-image-alt-text-autofill' ) . '</p>';
 		$text .= '<p>' . esc_html__( 'Without AI, it works only with data already on this site (file names and titles) and sends nothing anywhere.', 'ttrp-image-alt-text-autofill' ) . '</p>';
 		$text .= '<p>' . esc_html__( 'If AI descriptions are turned on, each image that gets a description is sent, with the site name and the title of the page or product it belongs to, to the AI provider the site owner set up in WordPress (Settings → Connectors). If an image shows people, that may be personal data; the provider\'s own privacy policy applies to what it receives. Visitors\' data is never sent.', 'ttrp-image-alt-text-autofill' ) . '</p>';
 		wp_add_privacy_policy_content( self::PLUGIN_TITLE, wp_kses_post( $text ) );
