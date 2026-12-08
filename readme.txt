@@ -32,6 +32,13 @@ Only when you choose the AI option: each image being described (JPEG, PNG, GIF o
 
 This plugin does not contact any service itself; the request goes through WordPress's AI Client and the provider plugin you installed. Without the AI option, no data leaves your site.
 
+== Screenshots ==
+
+1. Media → Alt Text → Bulk: fill missing alt text for the whole Media Library, with a preview before saving.
+2. Settings: choose the template or AI, the scope, and which roles may use AI.
+3. Media Library list view with the Alt text column and its source (template or AI).
+4. "Generate alt text" button in the media modal.
+
 == Frequently Asked Questions ==
 
 = Do I need an API key? =
