@@ -43,6 +43,9 @@ readme.txt                        WordPress.org readme (Stable tag, External ser
   `_tet_alt_previous`.
 - **Upload:** `wp_generate_attachment_metadata` (context `create`), inside the upload request, so the REST response the
   block editor inserts already has the alt. AI adds a few seconds per upload; failures fall back to the template.
+  Client-side media processing (REST create with `generate_sub_sizes` false, noted on `rest_after_insert_attachment`):
+  with AI, meta `_tet_alt_pending` is set and the alt is written on `/finalize` (filter context `update`, only when that
+  meta exists, so size regenerations never spend AI). The template is still written at create.
 - **Render:** `wp_get_attachment_image_attributes` + `wp_content_img_tag`, front end only, template only (never AI, never saved).
   Content images use the attachment's saved alt first (blocks inserted before the alt existed).
 - **Bulk:** list IDs once (≤ 20000), then batches of 3 (AI) / 25 (template) via AJAX; the Media Library bulk action

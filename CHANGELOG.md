@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.1] - 2026-12-08
+
+### Changed
+- Tested with WordPress 7.2.
+
+### Fixed
+- With client-side media processing (WordPress 7.1+, and in 7.2 also the Media Library, in Chrome and Edge) the browser makes the image sizes after the upload request. AI alt text on upload now waits for the upload's final step, so the AI gets the "large" size instead of the full original, which was often over the 4 MB limit and fell back to the template. The template is still written during the upload.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

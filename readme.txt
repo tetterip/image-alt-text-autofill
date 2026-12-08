@@ -2,9 +2,9 @@
 Contributors: tetterismixalis
 Tags: alt text, accessibility, images, seo, ai
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,10 @@ No, unless you pick "All images" in the bulk tool. Editing an alt text by hand m
 By default an empty alt is treated as missing. Untick "Treat an empty alt as missing" to keep them.
 
 == Changelog ==
+
+= 1.0.1 =
+* Tested with WordPress 7.2.
+* AI alt text on upload now waits until the browser has made the image sizes (client-side media processing in Chrome and Edge), so the AI gets the "large" size instead of the full original.
 
 = 1.0.0 =
 * First release.
