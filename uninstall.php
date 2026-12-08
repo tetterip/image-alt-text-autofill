@@ -10,3 +10,4 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 delete_option( 'tet_alt_settings' );
 delete_post_meta_by_key( '_tet_alt_source' );
 delete_post_meta_by_key( '_tet_alt_previous' );
+delete_post_meta_by_key( '_tet_alt_pending' );

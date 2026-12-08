@@ -18,6 +18,8 @@ class Tet_Alt_Media {
 		// On upload: after the sizes exist, so AI can use the "large" size. Runs inside the upload
 		// request, so the alt text is in the REST response the editor inserts.
 		add_filter( 'wp_generate_attachment_metadata', array( __CLASS__, 'on_upload' ), 20, 3 );
+		// WordPress 7.1+ client-side media processing: the browser makes the sizes and finishes with /finalize.
+		add_action( 'rest_after_insert_attachment', array( __CLASS__, 'note_client_side_upload' ), 10, 3 );
 
 		if ( ! is_admin() ) {
 			add_filter( 'wp_get_attachment_image_attributes', array( __CLASS__, 'fill_attachment_attributes' ), 20, 2 );
@@ -45,21 +47,59 @@ class Tet_Alt_Media {
 	 * @return array Unchanged metadata.
 	 */
 	public static function on_upload( $metadata, $id, $context = 'create' ) {
-		if ( 'create' !== $context || ! Tet_Alt_Settings::on( 'on_upload' ) || ! wp_attachment_is_image( (int) $id ) ) {
+		$id = (int) $id;
+		if ( 'create' === $context && $id === self::$client_side_id ) {
+			self::$client_side_id = 0;
+			// The browser makes the sizes after this request (WordPress 7.2 does so in the Media Library too, in
+			// Chrome / Edge). With AI, wait for /finalize, otherwise AI would get the full-size original (often
+			// over 4 MB). The template needs no sizes, so it is written now and is in this response.
+			if ( Tet_Alt_Settings::on( 'on_upload' ) && wp_attachment_is_image( $id )
+				&& 'ai' === Tet_Alt_Settings::get( 'source' ) && Tet_Alt_AI::available() && Tet_Alt_AI::user_can() ) {
+				update_post_meta( $id, self::PENDING_META, '1' );
+				return $metadata;
+			}
+		}
+		if ( 'update' === $context && get_post_meta( $id, self::PENDING_META, true ) ) {
+			// /finalize of a client-side upload (the only 'update' run we act on, never a size regeneration).
+			delete_post_meta( $id, self::PENDING_META );
+		} elseif ( 'create' !== $context ) {
+			return $metadata;
+		}
+		if ( ! Tet_Alt_Settings::on( 'on_upload' ) || ! wp_attachment_is_image( $id ) ) {
 			return $metadata;
 		}
 		// The sizes are saved after this filter returns; AI reads them from the metadata passed in.
-		self::$upload_id   = (int) $id;
+		self::$upload_id   = $id;
 		self::$upload_meta = is_array( $metadata ) ? $metadata : null;
 		add_filter( 'wp_get_attachment_metadata', array( __CLASS__, 'provide_upload_meta' ), 10, 2 );
 		try {
-			Tet_Alt_Generator::apply( (int) $id, '', 'missing' );
+			Tet_Alt_Generator::apply( $id, '', 'missing' );
 		} finally {
 			remove_filter( 'wp_get_attachment_metadata', array( __CLASS__, 'provide_upload_meta' ), 10 );
 			self::$upload_meta = null;
 			self::$upload_id   = 0;
 		}
 		return $metadata;
+	}
+
+	/** Post meta on an image uploaded with client-side processing, until its /finalize request. */
+	const PENDING_META = '_tet_alt_pending';
+
+	/** @var int Attachment created in this request by a client-side upload (sizes made by the browser). */
+	private static $client_side_id = 0;
+
+	/**
+	 * Notes a REST upload whose sizes the browser will make (`generate_sub_sizes` false). Fires before
+	 * wp_generate_attachment_metadata() in the same request.
+	 *
+	 * @param WP_Post         $attachment Attachment.
+	 * @param WP_REST_Request $request    Request.
+	 * @param bool            $creating   True when created.
+	 */
+	public static function note_client_side_upload( $attachment, $request, $creating ): void {
+		if ( $creating && $attachment instanceof WP_Post && $request instanceof WP_REST_Request && false === $request->get_param( 'generate_sub_sizes' ) ) {
+			self::$client_side_id = (int) $attachment->ID;
+		}
 	}
 
 	/** @var array|null Metadata of the image being uploaded. */
