@@ -32,6 +32,13 @@ Only when you choose the AI option: each image being described (JPEG, PNG, GIF o
 
 This plugin does not contact any service itself; the request goes through WordPress's AI Client and the provider plugin you installed. Without the AI option, no data leaves your site.
 
+== Installation ==
+
+1. In WordPress go to Plugins → Add New, search for "TTRP Image Alt Text Autofill" and click Install Now, then Activate. (Or upload the plugin folder to `/wp-content/plugins/` and activate it.)
+2. Go to Media → Alt Text → Settings. Choose the template or AI, and when alt text should be written (on upload, on the site).
+3. For AI (WordPress 7.0+): choose a provider (Anthropic, Google or OpenAI) and enter its key in Settings → Connectors.
+4. To fill images you already have, open Media → Alt Text → Bulk, preview and run.
+
 == Screenshots ==
 
 1. Media → Alt Text → Bulk: fill missing alt text for the whole Media Library, with a preview before saving.
